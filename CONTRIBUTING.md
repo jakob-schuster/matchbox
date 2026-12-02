@@ -37,7 +37,7 @@ docker run --rm -it matchbox_local bash
 
 *matchbox* runs tests on each push. These are all snapshot tests of elaboration and evaluation, using [insta](https://github.com/mitsuhiko/insta), based on [brendanzab](https://github.com/brendanzab/)'s advice.
 
-When you change the language to support new features, or fix a bug, . 
+When you change the language to support new features, or fix a bug, add new tests to reflect the fix. 
 
 ### Local testing
 

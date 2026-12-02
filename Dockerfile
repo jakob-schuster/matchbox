@@ -13,6 +13,12 @@ RUN apt-get install -y cmake
 RUN cargo build --release --bin matchbox
 
 FROM debian:trixie-slim AS runtime
+
+# install procps because nextflow requires it
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends procps \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 COPY --from=builder /app/target/release/matchbox /usr/local/bin
 ENTRYPOINT ["/usr/local/bin/matchbox"]

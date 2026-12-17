@@ -266,7 +266,7 @@ impl Tm {
             TmData::Local { index } => Ok(local
                 .get(*index)
                 .map_err(|e| EvalError::from_internal(e, self.location.clone()))?
-                .concretise()),
+                .clone()),
             TmData::Univ => Ok(Val::Univ),
             TmData::AnyTy => Ok(Val::AnyTy),
             TmData::BoolTy => Ok(Val::BoolTy),

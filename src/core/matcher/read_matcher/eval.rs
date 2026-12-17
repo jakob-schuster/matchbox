@@ -461,7 +461,7 @@ impl<'p> OpData<'p> {
         global: &'a env::Env<Val<'p>>,
         local: &'a env::Env<Val<'r>>,
         location: &Location,
-    ) -> Result<OpDataEvalResult, EvalError>
+    ) -> Result<OpDataEvalResult<'p>, EvalError>
     where
         'p: 'r,
         'r: 'a,

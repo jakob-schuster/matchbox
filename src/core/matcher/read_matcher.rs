@@ -123,6 +123,25 @@ impl<'p> Op<'p> {
     }
 }
 
+struct SearchOptions {
+    error: f64,
+    distance_type: DistanceType,
+    mode: MatchMode2,
+    rank: i32,
+}
+
+enum DistanceType {
+    Levenshtein,
+    Hamming,
+}
+
+enum MatchMode2 {
+    First,
+    Last,
+    All,
+    Best,
+}
+
 #[derive(Clone)]
 enum OpData<'p> {
     Unevaluated {

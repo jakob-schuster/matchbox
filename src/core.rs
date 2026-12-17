@@ -588,8 +588,7 @@ impl<'r> Val<'r> {
             | (Val::BoolTy, Val::BoolTy)
             | (Val::NumTy, Val::NumTy)
             | (Val::StrTy, Val::StrTy)
-            | (Val::EffectTy, Val::EffectTy)
-            | (Val::ErrorTy, Val::ErrorTy) => true,
+            | (Val::EffectTy, Val::EffectTy) => true,
 
             // list types must have equivalent inner types
             (Val::ListTy { ty: ty1 }, Val::ListTy { ty: ty2 }) => ty1.equiv(ty2),
